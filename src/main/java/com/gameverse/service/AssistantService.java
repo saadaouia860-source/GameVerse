@@ -45,7 +45,7 @@ public class AssistantService {
 
     public AssistantService(@Value("${groq.base-url:https://api.groq.com/openai/v1}") String baseUrl,
                             @Value("${groq.api-key:}") String apiKey,
-                            @Value("${groq.model:llama-3.3-70b-versatile}") String model,
+                            @Value("${groq.model:openai/gpt-oss-20b}") String model,
                             RawgClient rawg, ObjectMapper mapper) {
         this.groq = RestClient.builder().baseUrl(baseUrl).build();
         this.apiKey = apiKey;
