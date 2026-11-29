@@ -39,7 +39,7 @@ The application uses Hibernate `ddl-auto=update) for development and creates the
 | DELETE | /api/favorites/{gameId} | JWT | Remove favorite |
 | GET/POST | /api/wishlist | JWT | List/add wishlist |
 | DELETE | /api/wishlist/{gameId} | JWT | Remove wishlist item |
-| GET | /api/reviews/game/{gameId} | Public | Community reviews |
+| GET | /api/reviews | Public | Recent community reviews |\n| GET | /api/reviews/game/{gameId} | Public | Community reviews for a game |
 | GET | /api/reviews/mine | JWT | Your reviews |
 | POST | /api/reviews | JWT | Create review |
 | PUT/DELETE | /api/reviews/{id} | JWT | Update/delete own review |
