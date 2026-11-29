@@ -15,7 +15,7 @@ GameVerse is a university full-stack project built with Java 17, Spring Boot, Ma
 4. Replace `JWT_SECRET` with a random Base64 secret (at least 32 bytes). In PowerShell generate one with: `$bytes = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes); [Convert]::ToBase64String($bytes)`. Set it in `.env`; never share or commit it.\n5. In PowerShell, run `./scripts/run-local.ps1`. Alternatively, set DB_URL, DB_USERNAME, DB_PASSWORD, RAWG_API_KEY and JWT_SECRET as environment variables, then run `mvn spring-boot:run`.
 6. Open http://localhost:8080.
 
-The application uses Hibernate `ddl-auto=update) for development and creates the User, Favorite, WishlistItem and Review tables. For a production deployment, replace this with versioned Flyway migrations and set `ddl-auto=validate`.
+The application uses Hibernate `ddl-auto=update` for development and creates the User, Favorite, WishlistItem and Review tables. For a production deployment, replace this with versioned Flyway migrations and set `ddl-auto=validate`.
 
 ## Main features
 - Register and log in; passwords are BCrypt-hashed and protected endpoints require a signed JWT.
