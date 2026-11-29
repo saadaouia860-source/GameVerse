@@ -14,7 +14,12 @@ GameVerse is a university full-stack project built with Java 17, Spring Boot, Ma
 3. Copy `.env.example` to `.env` and fill in DB_PASSWORD and RAWG_API_KEY. Never commit `.env`.
 4. Replace `JWT_SECRET` with a random Base64 secret (at least 32 bytes). In PowerShell generate one with: `$bytes = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes); [Convert]::ToBase64String($bytes)`. Set it in `.env`; never share or commit it.
 5. In PowerShell, run `./scripts/run-local.ps1`. Alternatively, set DB_URL, DB_USERNAME, DB_PASSWORD, RAWG_API_KEY and JWT_SECRET as environment variables, then run `mvn spring-boot:run`.
-6. Open http://localhost:8080.\n\n### Run from Eclipse\n- Import as **Existing Maven Projects** and wait for Maven dependencies to finish downloading.\n- If Eclipse reports missing Lombok-generated methods, install/enable the Lombok Eclipse integration and restart Eclipse.\n- Open **Run Configurations → Java Application** and select `com.gameverse.GameVerseApplication`; add `DB_PASSWORD`, `RAWG_API_KEY` and a generated `JWT_SECRET` under the Environment tab. Then Run. The PowerShell script is the easiest way to load the `.env` file.
+6. Open http://localhost:8080.
+
+### Run from Eclipse
+- Import as **Existing Maven Projects** and wait for Maven dependencies to finish downloading.
+- If Eclipse reports missing Lombok-generated methods, install/enable the Lombok Eclipse integration and restart Eclipse.
+- Open **Run Configurations → Java Application** and select `com.gameverse.GameVerseApplication`; add `DB_PASSWORD`, `RAWG_API_KEY` and a generated `JWT_SECRET` under the Environment tab. Then Run. The PowerShell script is the easiest way to load the `.env` file.
 
 The application uses Hibernate `ddl-auto=update` for development and creates the User, Favorite, WishlistItem and Review tables. For a production deployment, replace this with versioned Flyway migrations and set `ddl-auto=validate`.
 
