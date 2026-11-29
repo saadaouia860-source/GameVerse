@@ -45,6 +45,7 @@
   const send = document.getElementById('gvChatSend');
   const history = [];
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const formatMessage = value => escapeHtml(value).replace(/^### (.*)$/gm,'<strong class="gv-md-heading">$1</strong>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/^[-•] (.*)$/gm,'<span class="gv-md-bullet">• $1</span>').replace(/\n/g,'<br>');
   const open = () => { panel.classList.add('gv-chat-open'); panel.setAttribute('aria-hidden','false'); input.focus(); };
   const close = () => { panel.classList.remove('gv-chat-open'); panel.setAttribute('aria-hidden','true'); };
   document.getElementById('gvAssistantOpen').addEventListener('click', open);
@@ -54,7 +55,7 @@
   function addMessage(role, text) {
     const item = document.createElement('div');
     item.className = 'gv-message gv-message-' + role;
-    item.innerHTML = '<div class="gv-message-bubble">' + escapeHtml(text).replace(/\n/g,'<br>') + '</div>';
+    item.innerHTML = '<div class="gv-message-bubble">' + formatMessage(text) + '</div>';
     body.appendChild(item); scrollDown(); return item;
   }
   function addRecommendations(items) {
