@@ -67,5 +67,12 @@ com.gameverse
 ## RAWG attribution
 Game data and images are provided by [RAWG](https://rawg.io). GameVerse is an independent educational project and is not affiliated with RAWG. Keep RAWG attribution visible when using its API, and comply with the current RAWG API terms and request limits.
 
+## University deliverables
+- Architecture and ER diagrams: `docs/architecture.md`
+- Use-case diagram: `docs/use-cases.md`
+- Sequence diagrams: `docs/sequence-diagrams.md`
+- Project report: `docs/project-report.md`
+- Interactive 10-slide presentation: open `docs/presentation.html` in a browser; use the arrow keys to navigate.
+
 ## Testing
-Run `mvn test` and `mvn verify`. GitHub Actions runs Maven verification on pushes and pull requests.
+Run `mvn test` and `mvn verify`. GitHub Actions runs Maven verification on pushes and pull requests, and uploads the executable JAR as a workflow artifact.
