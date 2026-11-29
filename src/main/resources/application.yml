@@ -20,5 +20,5 @@ rawg:
   api-key: ${RAWG_API_KEY:}
 security:
   jwt:
-    secret: ${JWT_SECRET:R2FtZVZlcnNlLURldmVsb3BtZW50LVNlY3JldC1LZXktMjAyNi1FeGFtcGxlIQ==}
+    secret: ${JWT_SECRET}
     expiration-ms: ${JWT_EXPIRATION_MS:86400000}
