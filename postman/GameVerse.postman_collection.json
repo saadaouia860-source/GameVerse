@@ -1,33 +1,316 @@
 {
-  "info": {"name":"GameVerse API","description":"Postman collection for GameVerse REST API. Run Login and copy its token into the collection variable token.","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
-  "variable":[{"key":"baseUrl","value":"http://localhost:8080"},{"key":"token","value":""},{"key":"gameId","value":"3498"}],
-  "item":[
-    {"name":"Authentication","item":[
-      {"name":"Register","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"username\": \"gamer_one\",\n  \"email\": \"gamer@example.com\",\n  \"password\": \"StrongPass123\"\n}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/auth/register"}},
-      {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"email\": \"gamer@example.com\",\n  \"password\": \"StrongPass123\"\n}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/auth/login"}}
-    ]},
-    {"name":"RAWG Games","item":[
-      {"name":"Search games","request":{"method":"GET","url":"{{baseUrl}}/api/games/search?query=zelda&page=1&pageSize=10"}},
-      {"name":"Game details","request":{"method":"GET","url":"{{baseUrl}}/api/games/{{gameId}}"}},
-      {"name":"Game screenshots","request":{"method":"GET","url":"{{baseUrl}}/api/games/{{gameId}}/screenshots"}},
-      {"name":"Genres","request":{"method":"GET","url":"{{baseUrl}}/api/games/genres"}}
-    ]},
-    {"name":"Profile","item":[
-      {"name":"Get my profile","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/users/me"}},
-      {"name":"Update profile","request":{"method":"PUT","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"username\": \"gamer_one\",\n  \"bio\": \"I love RPGs and indie games.\",\n  \"avatarUrl\": \"\"\n}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/users/me"}}
-    ]},
-    {"name":"Favorites and Wishlist","item":[
-      {"name":"List favorites","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/favorites"}},
-      {"name":"Add favorite","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"gameId\": 3498,\n  \"gameName\": \"Grand Theft Auto V\",\n  \"backgroundImage\": \"https://media.rawg.io/example.jpg\",\n  \"rating\": 4.47\n}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/favorites"}},
-      {"name":"Remove favorite","request":{"method":"DELETE","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/favorites/{{gameId}}"}},
-      {"name":"List wishlist","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/wishlist"}},
-      {"name":"Add wishlist item","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"gameId\": 3498,\n  \"gameName\": \"Grand Theft Auto V\",\n  \"backgroundImage\": \"\",\n  \"rating\": 4.47\n}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/wishlist"}},
-      {"name":"Remove wishlist item","request":{"method":"DELETE","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/wishlist/{{gameId}}"}}
-    ]},
-    {"name":"Reviews","item":[
-      {"name":"List game reviews","request":{"method":"GET","url":"{{baseUrl}}/api/reviews/game/{{gameId}}"}},
-      {"name":"My reviews","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/reviews/mine"}},
-      {"name":"Create review","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"gameId\": 3498,\n  \"gameName\": \"Grand Theft Auto V\",\n  \"rating\": 5,\n  \"comment\": \"An outstanding open-world experience.\"\n}","options":{"raw":{"language":"json"}}},"url":"{{baseUrl}}/api/reviews"}}
-    ]}
+  "info": {
+    "name": "GameVerse API",
+    "description": "Postman collection for GameVerse REST API. Run Login and copy its token into the collection variable token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "gameId",
+      "value": "3498"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"gamer_one\",\n  \"email\": \"gamer@example.com\",\n  \"password\": \"StrongPass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"gamer@example.com\",\n  \"password\": \"StrongPass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "RAWG Games",
+      "item": [
+        {
+          "name": "Search games",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/games/search?query=zelda&page=1&pageSize=10"
+          }
+        },
+        {
+          "name": "Game details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/games/{{gameId}}"
+          }
+        },
+        {
+          "name": "Game screenshots",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/games/{{gameId}}/screenshots"
+          }
+        },
+        {
+          "name": "Genres",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/games/genres"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Get my profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me"
+          }
+        },
+        {
+          "name": "Update profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"gamer_one\",\n  \"bio\": \"I love RPGs and indie games.\",\n  \"avatarUrl\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/users/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Favorites and Wishlist",
+      "item": [
+        {
+          "name": "List favorites",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/favorites"
+          }
+        },
+        {
+          "name": "Add favorite",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameId\": 3498,\n  \"gameName\": \"Grand Theft Auto V\",\n  \"backgroundImage\": \"https://media.rawg.io/example.jpg\",\n  \"rating\": 4.47\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/favorites"
+          }
+        },
+        {
+          "name": "Remove favorite",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/favorites/{{gameId}}"
+          }
+        },
+        {
+          "name": "List wishlist",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/wishlist"
+          }
+        },
+        {
+          "name": "Add wishlist item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameId\": 3498,\n  \"gameName\": \"Grand Theft Auto V\",\n  \"backgroundImage\": \"\",\n  \"rating\": 4.47\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/wishlist"
+          }
+        },
+        {
+          "name": "Remove wishlist item",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/wishlist/{{gameId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reviews",
+      "item": [
+        {
+          "name": "Recent community reviews",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/reviews"
+          }
+        },
+        {
+          "name": "List game reviews",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/reviews/game/{{gameId}}"
+          }
+        },
+        {
+          "name": "My reviews",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/reviews/mine"
+          }
+        },
+        {
+          "name": "Create review",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameId\": 3498,\n  \"gameName\": \"Grand Theft Auto V\",\n  \"rating\": 5,\n  \"comment\": \"An outstanding open-world experience.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/reviews"
+          }
+        }
+      ]
+    }
   ]
 }
