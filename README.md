@@ -12,7 +12,8 @@ GameVerse is a university full-stack project built with Java 17, Spring Boot, Ma
 1. Clone the repository and open it as an Existing Maven Project in Eclipse.
 2. Create a MySQL database named `gameverse_db` (or let the JDBC URL create it).
 3. Copy `.env.example` to `.env` and fill in DB_PASSWORD and RAWG_API_KEY. Never commit `.env`.
-4. Replace `JWT_SECRET` with a random Base64 secret (at least 32 bytes). In PowerShell generate one with: `$bytes = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes); [Convert]::ToBase64String($bytes)`. Set it in `.env`; never share or commit it.\n5. In PowerShell, run `./scripts/run-local.ps1`. Alternatively, set DB_URL, DB_USERNAME, DB_PASSWORD, RAWG_API_KEY and JWT_SECRET as environment variables, then run `mvn spring-boot:run`.
+4. Replace `JWT_SECRET` with a random Base64 secret (at least 32 bytes). In PowerShell generate one with: `$bytes = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes); [Convert]::ToBase64String($bytes)`. Set it in `.env`; never share or commit it.
+5. In PowerShell, run `./scripts/run-local.ps1`. Alternatively, set DB_URL, DB_USERNAME, DB_PASSWORD, RAWG_API_KEY and JWT_SECRET as environment variables, then run `mvn spring-boot:run`.
 6. Open http://localhost:8080.
 
 The application uses Hibernate `ddl-auto=update` for development and creates the User, Favorite, WishlistItem and Review tables. For a production deployment, replace this with versioned Flyway migrations and set `ddl-auto=validate`.
@@ -39,7 +40,8 @@ The application uses Hibernate `ddl-auto=update` for development and creates the
 | DELETE | /api/favorites/{gameId} | JWT | Remove favorite |
 | GET/POST | /api/wishlist | JWT | List/add wishlist |
 | DELETE | /api/wishlist/{gameId} | JWT | Remove wishlist item |
-| GET | /api/reviews | Public | Recent community reviews |\n| GET | /api/reviews/game/{gameId} | Public | Community reviews for a game |
+| GET | /api/reviews | Public | Recent community reviews |
+| GET | /api/reviews/game/{gameId} | Public | Community reviews for a game |
 | GET | /api/reviews/mine | JWT | Your reviews |
 | POST | /api/reviews | JWT | Create review |
 | PUT/DELETE | /api/reviews/{id} | JWT | Update/delete own review |
