@@ -309,6 +309,45 @@
             },
             "url": "{{baseUrl}}/api/reviews"
           }
+        },
+        {
+          "name": "Update my review",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameId\": 3498,\n  \"gameName\": \"Grand Theft Auto V\",\n  \"rating\": 4,\n  \"comment\": \"Updated review text.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/reviews/1"
+          }
+        },
+        {
+          "name": "Delete my review",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/reviews/1"
+          }
         }
       ]
     }
